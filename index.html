@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#B9ADB9">
+  <meta name="description" content="加賀美ハヤトさんの配信アーカイブを衣装から探せるファンサイトです。">
+  <title>KAGAMI ARCHIVE｜配信検索</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="トップへ">
+        <span class="brand-mark">K</span>
+        <span><strong>KAGAMI INDUSTRIAL Inc.</strong><small>非公式｜総務部 衣装室担当</small></span>
+      </a>
+      <nav class="main-nav" aria-label="メインメニュー">
+        <button class="nav-button is-active" data-view="search" type="button">配信検索</button>
+        <button class="nav-button" data-view="ranking" type="button">ランキング</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">STREAM ARCHIVE DATABASE</p>
+      <h1>衣装から、配信を探す。</h1>
+      <p class="hero-copy">コーディネートから加賀美ハヤトさんの配信アーカイブを検索できます。</p>
+      <div id="summary" class="summary-row" aria-live="polite"><span class="summary-pill">データを読み込み中…</span></div>
+    </section>
+
+    <div id="load-error" class="notice notice-error" hidden>
+      <strong>データを読み込めませんでした。</strong>
+      <p id="load-error-message">site/data/archive.json が見つからないか、JSONの形式を確認できません。</p>
+      <p>STEP 8で生成した <code>archive.json</code> を、このサイトの <code>data</code> フォルダーに置いてください。HTMLファイルを直接開かず、ローカルサーバー経由で開いてください。</p>
+    </div>
+
+    <section id="search-view" class="view is-visible">
+      <div class="section-heading">
+        <div><p class="eyebrow">SEARCH</p><h2>配信アーカイブ検索</h2></div>
+        <p class="section-note">AND・OR・NOT・期間は必要な項目だけ開いて指定できます。</p>
+      </div>
+
+      <section class="search-panel panel" aria-label="検索条件">
+        <div class="filter-intro">
+          <div><strong>検索条件</strong></div>
+          <span id="active-filter-count" class="active-filter-count">条件なし</span>
+        </div>
+
+        <details class="filter-accordion" id="and-filter">
+          <summary>
+            <span class="accordion-heading"><span class="filter-code filter-code-and">AND</span><span><strong>すべて含めたい</strong></span></span>
+            <span class="accordion-meta"><span id="and-count" class="selection-count">0件選択中</span><span class="chevron" aria-hidden="true"></span></span>
+          </summary>
+          <div class="accordion-content"><div id="and-tags" class="tag-groups"><p class="muted">タグ一覧を読み込み中…</p></div></div>
+        </details>
+
+        <details class="filter-accordion" id="or-filter">
+          <summary>
+            <span class="accordion-heading"><span class="filter-code filter-code-or">OR</span><span><strong>いずれか含めたい</strong></span></span>
+            <span class="accordion-meta"><span id="or-count" class="selection-count">0件選択中</span><span class="chevron" aria-hidden="true"></span></span>
+          </summary>
+          <div class="accordion-content"><div id="or-tags" class="tag-groups"><p class="muted">タグ一覧を読み込み中…</p></div></div>
+        </details>
+
+        <details class="filter-accordion" id="not-filter">
+          <summary>
+            <span class="accordion-heading"><span class="filter-code filter-code-not">NOT</span><span><strong>除外したいタグ</strong></span></span>
+            <span class="accordion-meta"><span id="not-count" class="selection-count">0件選択中</span><span class="chevron" aria-hidden="true"></span></span>
+          </summary>
+          <div class="accordion-content"><p class="help-text">NOTタグが別の衣装パターンにあるだけでは、配信全体を除外しません。</p><div id="exclude-tags" class="tag-groups"><p class="muted">タグ一覧を読み込み中…</p></div></div>
+        </details>
+
+        <details class="filter-accordion" id="date-filter">
+          <summary>
+            <span class="accordion-heading"><span class="filter-code filter-code-date">DATE</span><span><strong>配信期間</strong><small>開始日・終了日を指定</small></span></span>
+            <span class="accordion-meta"><span id="date-summary" class="selection-count">指定なし</span><span class="chevron" aria-hidden="true"></span></span>
+          </summary>
+          <div class="accordion-content"><div class="date-fields"><label>開始日<input id="date-from" type="date"></label><label>終了日<input id="date-to" type="date"></label></div></div>
+        </details>
+
+        <div class="search-rule-note"><strong>検索の組み合わせ方</strong><span>ANDはすべて必須、ORは1つ以上必須、NOTは除外として検索します。</span></div>
+        <div class="form-actions">
+          <button id="search-button" class="button button-primary" type="button">この条件で検索</button>
+          <button id="reset-button" class="button button-secondary" type="button">条件をリセット</button>
+        </div>
+        <p id="search-validation" class="validation" role="alert"></p>
+      </section>
+
+      <section class="results-section">
+        <div class="results-heading">
+          <div><p class="eyebrow">ARCHIVE LIST</p><h2>検索結果 <span id="result-count" class="count-badge">0件</span></h2></div>
+          <div class="results-tools">
+            <p id="result-description" class="section-note">検索条件を指定してください。</p>
+            <label class="sort-control">並び順<select id="sort-order"><option value="newest">新しい配信日順</option><option value="oldest">古い配信日順</option></select></label>
+          </div>
+        </div>
+        <div id="results" class="results-grid" aria-live="polite"><div class="empty-state"><span class="empty-icon">⌕</span><strong>検索条件を選んでください</strong><p>衣装タグや配信期間を指定して検索できます。</p></div></div>
+        <div class="load-more-wrap"><button id="load-more" class="button button-secondary" type="button" hidden>さらに表示</button></div>
+      </section>
+    </section>
+
+    <section id="ranking-view" class="view">
+      <div class="section-heading"><div><p class="eyebrow">RANKING</p><h2>衣装ランキング</h2></div><p class="section-note">コーディネートを選ぶと、該当する配信一覧を表示します。</p></div>
+      <div class="ranking-controls">
+        <div class="ranking-tabs" role="group" aria-label="ランキングの種類">
+          <button id="ranking-single-tab" class="ranking-tab" type="button" aria-pressed="false">単体ランキング</button>
+          <button id="ranking-combination-tab" class="ranking-tab is-active" type="button" aria-pressed="true">組み合わせランキング</button>
+        </div>
+        <label class="ranking-sort-control">並び順
+          <select id="ranking-sort-order">
+            <option value="desc">登場数が多い順</option>
+            <option value="asc">登場数が少ない順</option>
+          </select>
+        </label>
+      </div>
+      <section id="single-ranking-panel" class="ranking-section" hidden>
+        <div class="ranking-title"><div><p class="eyebrow">SINGLE TAGS</p><h3>衣装タグ単体ランキング</h3></div><span id="single-ranking-count" class="rank-caption"></span></div>
+        <div id="single-ranking" class="ranking-list"><p class="muted">読み込み中…</p></div>
+      </section>
+      <section id="combination-ranking-panel" class="ranking-section">
+        <div class="ranking-title"><div><p class="eyebrow">OUTFIT COMBINATIONS</p><h3>衣装の組み合わせランキング</h3></div><span id="combination-ranking-count" class="rank-caption"></span></div>
+        <div id="combination-ranking" class="ranking-list"><p class="muted">読み込み中…</p></div>
+      </section>
+    </section>
+
+    <footer class="site-footer"><p>このサイトは、にじさんじ所属の加賀美ハヤトさんの非公式アーカイブ検索用ファンサイトです。</p><p>ANYCOLOR株式会社及びにじさんじプロジェクトとは一切関係ございません。</p><p>動画の視聴・サムネイルの表示はYouTubeの仕組みを利用しています。</p><p>一部にじさんじ非公式Wikiを参考に作成している部分がございます。</p></footer>
+  </main>
+</body>
+</html>
