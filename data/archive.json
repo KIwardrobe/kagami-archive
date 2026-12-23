@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T09:54:09+09:00",
+  "generatedAt": "2026-12-23T09:25:23+09:00",
   "sourceWorkbook": "KagamiArchive_作業用.xlsx",
   "summary": {
-    "videoCount": 1669,
-    "patternCount": 1731,
+    "videoCount": 1670,
+    "patternCount": 1732,
     "singleTagCount": 45,
     "combinationCount": 135
   },
@@ -32426,6 +32426,27 @@
           "combinationLabel": "お団子 ＋ 白チャイナ"
         }
       ]
+    },
+    {
+      "videoId": "Sl1q-xTo4U4",
+      "date": "2026-12-22",
+      "title": "【デジモンストーリー タイムストレンジャー】　新たなる力！新たなる景色！ ＃６【にじさんじ/加賀美ハヤト】",
+      "url": "https://www.youtube.com/watch?v=Sl1q-xTo4U4",
+      "thumbnail": "https://i.ytimg.com/vi/Sl1q-xTo4U4/hqdefault.jpg",
+      "patterns": [
+        {
+          "patternColumn": "衣装タグ1",
+          "tags": [
+            "Yシャツ",
+            "かき上げ",
+            "インカム",
+            "ネクタイ",
+            "眼鏡"
+          ],
+          "combinationKey": "Yシャツ||かき上げ||インカム||ネクタイ||眼鏡",
+          "combinationLabel": "Yシャツ ＋ かき上げ ＋ インカム ＋ ネクタイ ＋ 眼鏡"
+        }
+      ]
     }
   ],
   "rankings": {
@@ -32439,8 +32460,8 @@
       {
         "rank": 2,
         "tag": "眼鏡",
-        "patternCount": 542,
-        "videoCount": 534
+        "patternCount": 543,
+        "videoCount": 535
       },
       {
         "rank": 3,
@@ -32451,8 +32472,8 @@
       {
         "rank": 4,
         "tag": "インカム",
-        "patternCount": 384,
-        "videoCount": 375
+        "patternCount": 385,
+        "videoCount": 376
       },
       {
         "rank": 5,
@@ -32463,8 +32484,8 @@
       {
         "rank": 6,
         "tag": "かき上げ",
-        "patternCount": 296,
-        "videoCount": 290
+        "patternCount": 297,
+        "videoCount": 291
       },
       {
         "rank": 7,
@@ -32475,14 +32496,14 @@
       {
         "rank": 8,
         "tag": "Yシャツ",
-        "patternCount": 234,
-        "videoCount": 231
+        "patternCount": 235,
+        "videoCount": 232
       },
       {
         "rank": 9,
         "tag": "ネクタイ",
-        "patternCount": 223,
-        "videoCount": 221
+        "patternCount": 224,
+        "videoCount": 222
       },
       {
         "rank": 10,
@@ -32722,8 +32743,8 @@
           "眼鏡"
         ],
         "label": "Yシャツ ＋ かき上げ ＋ インカム ＋ ネクタイ ＋ 眼鏡",
-        "patternCount": 182,
-        "videoCount": 182
+        "patternCount": 183,
+        "videoCount": 183
       },
       {
         "rank": 3,
