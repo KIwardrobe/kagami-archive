@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T09:25:23+09:00",
+  "generatedAt": "2026-12-25T08:58:54+09:00",
   "sourceWorkbook": "KagamiArchive_作業用.xlsx",
   "summary": {
-    "videoCount": 1670,
-    "patternCount": 1732,
+    "videoCount": 1671,
+    "patternCount": 1733,
     "singleTagCount": 45,
     "combinationCount": 135
   },
@@ -32447,6 +32447,26 @@
           "combinationLabel": "Yシャツ ＋ かき上げ ＋ インカム ＋ ネクタイ ＋ 眼鏡"
         }
       ]
+    },
+    {
+      "videoId": "atNU69aG54o",
+      "date": "2026-12-24",
+      "title": "【デジモンストーリー タイムストレンジャー】　いざ、世界樹へ！ ＃７【にじさんじ/加賀美ハヤト】",
+      "url": "https://www.youtube.com/watch?v=atNU69aG54o",
+      "thumbnail": "https://i.ytimg.com/vi/atNU69aG54o/hqdefault.jpg",
+      "patterns": [
+        {
+          "patternColumn": "衣装タグ1",
+          "tags": [
+            "丸眼鏡",
+            "和服",
+            "和服羽織",
+            "額見せ（左寄り）"
+          ],
+          "combinationKey": "丸眼鏡||和服||和服羽織||額見せ（左寄り）",
+          "combinationLabel": "丸眼鏡 ＋ 和服 ＋ 和服羽織 ＋ 額見せ（左寄り）"
+        }
+      ]
     }
   ],
   "rankings": {
@@ -32508,8 +32528,8 @@
       {
         "rank": 10,
         "tag": "和服",
-        "patternCount": 173,
-        "videoCount": 168
+        "patternCount": 174,
+        "videoCount": 169
       },
       {
         "rank": 11,
@@ -32526,8 +32546,8 @@
       {
         "rank": 13,
         "tag": "丸眼鏡",
-        "patternCount": 138,
-        "videoCount": 136
+        "patternCount": 139,
+        "videoCount": 137
       },
       {
         "rank": 14,
@@ -32538,8 +32558,8 @@
       {
         "rank": 15,
         "tag": "和服羽織",
-        "patternCount": 128,
-        "videoCount": 125
+        "patternCount": 129,
+        "videoCount": 126
       },
       {
         "rank": 16,
@@ -32556,8 +32576,8 @@
       {
         "rank": 18,
         "tag": "額見せ（左寄り）",
-        "patternCount": 91,
-        "videoCount": 91
+        "patternCount": 92,
+        "videoCount": 92
       },
       {
         "rank": 19,
@@ -32765,8 +32785,8 @@
           "額見せ（左寄り）"
         ],
         "label": "丸眼鏡 ＋ 和服 ＋ 和服羽織 ＋ 額見せ（左寄り）",
-        "patternCount": 88,
-        "videoCount": 88
+        "patternCount": 89,
+        "videoCount": 89
       },
       {
         "rank": 5,
